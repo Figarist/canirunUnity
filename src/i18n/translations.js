@@ -658,8 +658,8 @@ export const TRANSLATIONS = {
 
   ru: {
     langName: 'Русский',
-    metaTitle: 'Can I Run Unity? Потянет ли ПК Unity 6 — тест за 3 сек',
-    metaDesc: 'Проверьте за 3 секунды, потянет ли ваш ПК Unity 6, URP, HDRP и VR: тест GPU, CPU и RAM прямо в браузере без установки. Бесплатно и локально.',
+    metaTitle: 'Can I Run Unity? Системные требования Unity 6 — тест ПК',
+    metaDesc: 'Системные требования Unity 6 против вашего ПК за 3 секунды: GPU, CPU и RAM для 2D, URP, HDRP и VR. Прямо в браузере, без установки и бесплатно.',
     metaKeywords: 'потянет ли пк unity, системные требования unity 6, проверка пк для юнити, unity urp hdrp требования, unity vr требования, локальный ai unity, sivochka, figarist',
     navWorkflows: 'Сценарии',
     navMatrix: 'Матрица',
