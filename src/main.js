@@ -36,7 +36,8 @@ function detectInitialLang() {
   for (const part of pathParts) {
     if (SUPPORTED_LANGS.includes(part)) return part;
   }
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  const rawUrlLang = new URLSearchParams(window.location.search).get('lang');
+  const urlLang = rawUrlLang ? rawUrlLang.trim().toLowerCase().split(/[-_]/)[0] : '';
   if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
   const stored = localStorage.getItem('preferred_lang');
   if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
@@ -809,10 +810,35 @@ function bindEvents() {
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.lang = btn.dataset.lang;
+      const nextLang = btn.dataset.lang;
+      if (!SUPPORTED_LANGS.includes(nextLang)) return;
       closeLangMenu();
-      applyTranslations();
-      renderEvaluation();
+      try { localStorage.setItem('preferred_lang', nextLang); } catch (_) {}
+      if (/^https?:$/.test(window.location.protocol)) {
+        const currentPath = window.location.pathname;
+        const rootPath = currentPath
+          .replace(/index\.html$/, '')
+          .replace(/\/(uk|ru|ko|pl)\/?$/, '/')
+          .replace(/\/?$/, '/');
+        const nextPath = rootPath + (nextLang === 'en' ? '' : `${nextLang}/`);
+        const params = new URLSearchParams(window.location.search);
+        const hadLangParam = params.has('lang');
+        if (hadLangParam) params.delete('lang');
+        const searchStr = params.toString();
+        const cleanSearch = searchStr ? `?${searchStr}` : '';
+        if (nextPath !== currentPath) {
+          window.location.assign(nextPath + cleanSearch + window.location.hash);
+          return;
+        }
+        if (hadLangParam && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', currentPath + cleanSearch + window.location.hash);
+        }
+      }
+      if (state.lang !== nextLang) {
+        state.lang = nextLang;
+        applyTranslations();
+        renderEvaluation();
+      }
     });
   });
 
