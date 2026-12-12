@@ -2,7 +2,7 @@ import { CPUS, DISKS, GPUS, IDES, OS_LIST, PRESETS, inferRamFromGpu } from './da
 import { detectHardware, runStressBenchmark } from './engine/detector.js';
 import { evaluateSpec, evaluateSpecCore } from './engine/evaluator.js';
 import { TRANSLATIONS } from './i18n/translations.js';
-import { renderRequirementsHtml } from './content/static-requirements.js';
+import { renderRequirementsHtml, renderSummaryHtml } from './content/static-requirements.js';
 
 const SUPPORTED_LANGS = ['en', 'uk', 'ru', 'ko', 'pl'];
 
@@ -237,6 +237,8 @@ function applyTranslations() {
 
   const reqRoot = $('requirements');
   if (reqRoot) reqRoot.innerHTML = renderRequirementsHtml(state.lang, dict);
+  const summaryRoot = $('req-summary');
+  if (summaryRoot) summaryRoot.innerHTML = renderSummaryHtml(state.lang, dict);
 }
 
 function statusMeta(status) {

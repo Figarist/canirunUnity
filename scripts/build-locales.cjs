@@ -24,7 +24,7 @@ function injectFaqJsonLd(html, faqItems) {
 async function run() {
   const translationsUrl = pathToFileURL(path.resolve(__dirname, '..', 'src', 'i18n', 'translations.js')).href;
   const { TRANSLATIONS } = await import(translationsUrl);
-  const { renderRequirementsHtml } = await import(
+  const { renderRequirementsHtml, renderSummaryHtml } = await import(
     pathToFileURL(path.resolve(__dirname, '..', 'src', 'content', 'static-requirements.js')).href
   );
 
@@ -41,8 +41,21 @@ async function run() {
     return html.replace(REQ_MARKER, () => renderRequirementsHtml(lang, TRANSLATIONS[lang]));
   };
 
+  const SUMMARY_MARKER = '<!--STATIC_SUMMARY-->';
+  const escapeText = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Localized H1, hero lead and the short "minimum / recommended" answer, so the no-JS HTML of
+  // every locale shows its own headline instead of the English one.
+  const injectHero = (html, lang) => {
+    const dict = TRANSLATIONS[lang];
+    if (!html.includes(SUMMARY_MARKER)) throw new Error('Missing STATIC_SUMMARY marker in dist/index.html');
+    return html
+      .replace(/<span data-i18n="heroTitle">[^<]*<\/span>/, () => `<span data-i18n="heroTitle">${escapeText(dict.heroTitle)}</span>`)
+      .replace(/<p class="hero-lead" data-i18n="heroLead">[^<]*<\/p>/, () => `<p class="hero-lead" data-i18n="heroLead">${escapeText(dict.heroLead)}</p>`)
+      .replace(SUMMARY_MARKER, () => renderSummaryHtml(lang, dict));
+  };
+
   // Inject EN FAQPage + static requirements section into root dist/index.html
-  const enHtml = injectPrivacyLink(injectRequirements(injectFaqJsonLd(rawBaseHtml, TRANSLATIONS.en.faqItems), 'en'), TRANSLATIONS.en);
+  const enHtml = injectHero(injectPrivacyLink(injectRequirements(injectFaqJsonLd(rawBaseHtml, TRANSLATIONS.en.faqItems), 'en'), TRANSLATIONS.en), 'en');
   fs.writeFileSync(baseHtmlPath, enHtml, 'utf8');
 
   const LOCALES = {
@@ -54,7 +67,7 @@ async function run() {
 
   for (const [lang, meta] of Object.entries(LOCALES)) {
     const dict = TRANSLATIONS[lang];
-    let html = injectPrivacyLink(injectRequirements(injectFaqJsonLd(rawBaseHtml, dict.faqItems), lang), dict);
+    let html = injectHero(injectPrivacyLink(injectRequirements(injectFaqJsonLd(rawBaseHtml, dict.faqItems), lang), dict), lang);
     html = html.replace(/<html lang="en"/, `<html lang="${lang}"`);
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(dict.metaTitle)}</title>`);
     html = html.replace(

@@ -60,3 +60,24 @@ export function renderRequirementsHtml(lang, dict) {
       </div>
     </div>`;
 }
+
+// Short "minimum / recommended" answer shown under the hero H1.
+// RAM/VRAM numbers come from WORKFLOWS (same data as the table and the checker); the official
+// OS/GPU-API minimum and the docs link live in TRANSLATIONS[lang].reqSummary.
+// Used by scripts/build-locales.cjs (static HTML) and src/main.js (language switch).
+export function renderSummaryHtml(lang, dict) {
+  const s = dict.reqSummary;
+  const wf = (id) => WORKFLOWS.find((w) => w.id === id);
+  const line = (tpl, w) => `<li>${esc(fill(tpl, { minRam: w.minRam, recRam: w.recRam, minVram: w.minVram, recVram: w.recVram }))}</li>`;
+  const url = esc(s.docsUrl).replace(/"/g, '&quot;');
+  return `<div class="req-summary" data-static-summary="${lang}">
+      <h2 class="req-summary__title" id="summary-heading">${esc(s.title)}</h2>
+      <ul class="req-summary__list">
+        <li>${esc(s.official)}</li>
+        ${line(s.twoD, wf('wf-2d-mobile'))}
+        ${line(s.urp, wf('wf-3d-indie'))}
+        ${line(s.hdrp, wf('wf-hdrp'))}
+      </ul>
+      <p class="req-summary__docs">${esc(s.docsBefore)}<a href="${url}" target="_blank" rel="noopener">${esc(s.docsLabel)}</a>${esc(s.docsAfter)}</p>
+    </div>`;
+}
