@@ -44,8 +44,8 @@
     } catch (e) {}
   })();
   </script>
-  <title>Can I Run Unity? Unity 6 System Requirements PC Check</title>
-  <meta name="description" content="Check Unity 6 system requirements against your PC in seconds: GPU, CPU and RAM for 2D, URP, HDRP and VR, plus local AI. Free, in-browser, no install." />
+  <title>Unity 6 System Requirements: Min vs Recommended + PC Test</title>
+  <meta name="description" content="Unity 6 PC specs: 2D from 8 GB RAM, 3D URP 12-16 GB RAM and 4-6 GB VRAM, HDRP 16-32 GB and 8-12 GB VRAM. Check your PC free in 3 seconds." />
   <meta name="keywords" content="can i run unity, unity 6 system requirements, unity pc checker, unity urp hdrp hardware, unity vr requirements, unity sentis gpu, local llm unity rider, figarist, sivochka" />
   <meta name="author" content="Ihor Sivochka (Figarist)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -65,8 +65,8 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Figarist — Ihor Sivochka" />
   <meta property="og:url" content="https://sivochka.com/canirunUnity/" />
-  <meta property="og:title" content="Can I Run Unity? Unity 6 System Requirements PC Check" />
-  <meta property="og:description" content="Check Unity 6 system requirements against your PC in seconds: GPU, CPU and RAM for 2D, URP, HDRP and VR, plus local AI. Free, in-browser, no install." />
+  <meta property="og:title" content="Unity 6 System Requirements: Min vs Recommended + PC Test" />
+  <meta property="og:description" content="Unity 6 PC specs: 2D from 8 GB RAM, 3D URP 12-16 GB RAM and 4-6 GB VRAM, HDRP 16-32 GB and 8-12 GB VRAM. Check your PC free in 3 seconds." />
   <meta property="og:image" content="https://sivochka.com/canirunUnity/social-card.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
@@ -76,8 +76,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@figarist" />
   <meta name="twitter:creator" content="@figarist" />
-  <meta name="twitter:title" content="Can I Run Unity? Unity 6 System Requirements PC Check" />
-  <meta name="twitter:description" content="Check Unity 6 system requirements against your PC in seconds: GPU, CPU and RAM for 2D, URP, HDRP and VR, plus local AI. Free, in-browser, no install." />
+  <meta name="twitter:title" content="Unity 6 System Requirements: Min vs Recommended + PC Test" />
+  <meta name="twitter:description" content="Unity 6 PC specs: 2D from 8 GB RAM, 3D URP 12-16 GB RAM and 4-6 GB VRAM, HDRP 16-32 GB and 8-12 GB VRAM. Check your PC free in 3 seconds." />
   <meta name="twitter:image" content="https://sivochka.com/canirunUnity/social-card.png" />
   <meta name="twitter:image:alt" content="Can I Run Unity? — In-browser hardware compatibility analyzer by Ihor Sivochka (Figarist)" />
 
@@ -206,11 +206,12 @@
       <div class="hero-band__top">
         <div class="hero-band__copy">
           <p class="home-eyebrow"><span class="home-mark notranslate" translate="no" aria-hidden="true">F</span><span data-i18n="heroKicker">LOCAL HARDWARE ANALYZER</span></p>
-          <h1 id="hero-title" class="hero-headline">
-            <span data-i18n="heroTitle">Can I Run Unity?</span>
-            <span id="hero-verdict" class="hero-verdict-accent">—</span>
-          </h1>
+          <h1 id="hero-title" class="hero-headline"><span data-i18n="heroTitle">Unity 6 System Requirements: Can Your PC Run It?</span></h1>
+          <p id="hero-verdict" class="hero-verdict-line hero-verdict-accent"></p>
           <p class="hero-lead" data-i18n="heroLead"></p>
+          <!-- Static "minimum / recommended" answer for crawlers and no-JS visitors.
+               scripts/build-locales.cjs replaces the marker; main.js re-renders it on language switch. -->
+          <div id="req-summary"><!--STATIC_SUMMARY--></div>
         </div>
 
         <div class="hero-actions-wrap">
