@@ -162,7 +162,7 @@ async function run() {
   const fs = require('node:fs');
   const path = require('node:path');
   const { WORKFLOWS, MATRIX_TARGETS } = await import('../src/data/unity-targets.js');
-  const { renderRequirementsHtml } = await import('../src/content/static-requirements.js');
+  const { renderRequirementsHtml, renderSummaryHtml } = await import('../src/content/static-requirements.js');
   const reqKeys = Object.keys(TRANSLATIONS.en.reqSection).sort();
   for (const lang of ['en', 'uk', 'ru', 'ko', 'pl']) {
     const rs = TRANSLATIONS[lang].reqSection;
@@ -174,7 +174,12 @@ async function run() {
     assert.equal((html.match(/<tr><td>/g) || []).length, WORKFLOWS.length, `Requirements table rows (${lang})`);
     const t = TRANSLATIONS[lang];
     assert.ok([...t.metaTitle].length <= 60, `metaTitle > 60 chars for ${lang}`);
-    assert.ok(t.metaTitle.startsWith('Can I Run Unity?'), `metaTitle must start with brand for ${lang}`);
+    // Titles lead with the search phrase (Unity 6 system requirements); the brand stays in the logo, og:site_name and JSON-LD.
+    assert.ok(t.metaTitle.includes('Unity 6'), `metaTitle must name Unity 6 for ${lang}`);
+    assert.ok(t.heroTitle.includes('Unity 6'), `heroTitle (H1) must name Unity 6 for ${lang}`);
+    const summary = renderSummaryHtml(lang, t);
+    assert.ok(!/\{\w+\}/.test(summary), `Unfilled placeholder in requirements summary (${lang})`);
+    assert.equal((summary.match(/<li>/g) || []).length, 4, `Requirements summary items (${lang})`);
     const dl = [...t.metaDesc].length;
     assert.ok(dl >= 120 && dl <= 155, `metaDesc length ${dl} out of 120-155 for ${lang}`);
   }

@@ -1,8 +1,8 @@
 export const TRANSLATIONS = {
   en: {
     langName: 'English',
-    metaTitle: 'Can I Run Unity? Unity 6 System Requirements PC Check',
-    metaDesc: 'Check Unity 6 system requirements against your PC in seconds: GPU, CPU and RAM for 2D, URP, HDRP and VR, plus local AI. Free, in-browser, no install.',
+    metaTitle: 'Unity 6 System Requirements: Min vs Recommended + PC Test',
+    metaDesc: 'Unity 6 PC specs: 2D from 8 GB RAM, 3D URP 12-16 GB RAM and 4-6 GB VRAM, HDRP 16-32 GB and 8-12 GB VRAM. Check your PC free in 3 seconds.',
     metaKeywords: 'can i run unity, unity 6 system requirements, unity pc checker, unity urp hdrp hardware, unity vr requirements, unity sentis gpu, local llm unity rider, figarist, sivochka',
     navWorkflows: 'Workflows',
     navMatrix: 'Matrix',
@@ -22,7 +22,7 @@ export const TRANSLATIONS = {
     ariaControls: 'Hardware Specification Controls',
     localPill: '100% LOCAL',
     heroKicker: 'UNITY DEV TO UNITY DEV · 100% IN-BROWSER',
-    heroTitle: 'Can I Run Unity?',
+    heroTitle: 'Unity 6 System Requirements: Can Your PC Run It?',
     heroLead: 'Check in seconds what kind of Unity games your PC can build: 2D, 3D, VR, or an offline AI coding helper. No install.',
     factWebgl: 'WebGL2 & WebGPU',
     factUnity: 'Unity 6 & 2022 LTS',
@@ -221,6 +221,17 @@ export const TRANSLATIONS = {
         a: 'Not for 2D projects. In this checker the 2D and School / Starter workflows ask for only 8 GB RAM, 1 GB VRAM and an entry-level GPU, so an ordinary school laptop is a fine start. Stronger hardware matters for heavy 3D, HDRP, VR and local AI.'
       }
     ],
+    reqSummary: {
+      title: 'Unity 6 system requirements in short',
+      official: 'Official minimum: Windows 10 21H1+ (x64) or Windows 11 on Arm, macOS Big Sur 11+, Ubuntu 22.04 or 24.04; a GPU with DirectX 10+, Metal or Vulkan.',
+      twoD: '2D and mobile: {minRam} GB RAM ({recRam} GB recommended), {minVram}-{recVram} GB VRAM.',
+      urp: '3D with URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, an SSD.',
+      hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      docsBefore: 'The full official list is in the ',
+      docsLabel: 'Unity 6 documentation',
+      docsAfter: '. The check below compares your PC with these numbers.',
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
     // Static, crawlable requirements section. Table numbers come from src/data/unity-targets.js (see src/content/static-requirements.js).
     reqSection: {
       title: 'Unity system requirements',
@@ -330,8 +341,8 @@ export const TRANSLATIONS = {
 
   uk: {
     langName: 'Українська',
-    metaTitle: 'Can I Run Unity? Системні вимоги Unity 6: тест ПК',
-    metaDesc: 'Системні вимоги Unity 6 проти твого ПК за секунди: GPU, CPU і RAM для 2D, URP, HDRP та VR, плюс локальний AI. Безкоштовно, у браузері, без інсталу.',
+    metaTitle: 'Системні вимоги Unity 6: мінімум і рекомендовані + тест ПК',
+    metaDesc: 'Вимоги Unity 6 до ПК: 2D від 8 GB RAM, 3D URP 12-16 GB RAM і 4-6 GB VRAM, HDRP 16-32 GB і 8-12 GB VRAM. Перевір свій ПК безкоштовно за 3 секунди.',
     metaKeywords: 'чи потягне пк unity, системні вимоги unity 6, перевірка пк для юніті, unity urp hdrp вимоги, unity vr вимоги, unity sentis локальний ai, sivochka, figarist',
     navWorkflows: 'Сценарії',
     navMatrix: 'Матриця',
@@ -351,7 +362,7 @@ export const TRANSLATIONS = {
     ariaControls: 'Налаштування характеристик ПК',
     localPill: '100% ЛОКАЛЬНО',
     heroKicker: 'ВІД UNITY-ДЕВА ДЛЯ UNITY-ДЕВІВ · 100% У БРАУЗЕРІ',
-    heroTitle: 'Чи потягне мій ПК Unity?',
+    heroTitle: 'Системні вимоги Unity 6: чи потягне твій ПК?',
     heroLead: 'Перевір за секунду, які ігри в Unity потягне твій ПК: 2D, 3D, VR чи AI-помічник прямо на комп’ютері. Без встановлення.',
     factWebgl: 'WebGL2 та WebGPU',
     factUnity: 'Unity 6 і 2022 LTS',
@@ -550,6 +561,17 @@ export const TRANSLATIONS = {
         a: 'Для 2D-проєктів ні. У цій перевірці сценарії 2D та «Школа / Навчання» вимагають лише 8 ГБ RAM, 1 ГБ VRAM і відеокарту початкового рівня, тож звичайний шкільний ноутбук — хороший старт. Потужніше залізо важливе для важкого 3D, HDRP, VR і локального AI.'
       }
     ],
+    reqSummary: {
+      title: 'Системні вимоги Unity 6 коротко',
+      official: 'Офіційний мінімум: Windows 10 21H1+ (x64) або Windows 11 на Arm, macOS Big Sur 11+, Ubuntu 22.04 або 24.04; відеокарта з DirectX 10+, Metal або Vulkan.',
+      twoD: '2D і мобільні ігри: {minRam} GB RAM (рекомендовано {recRam} GB), {minVram}-{recVram} GB VRAM.',
+      urp: '3D на URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
+      hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      docsBefore: 'Повний офіційний список є в ',
+      docsLabel: 'документації Unity 6',
+      docsAfter: '. Тест нижче порівнює твій ПК з цими цифрами.',
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
     reqSection: {
       title: 'Системні вимоги Unity',
       intro: 'Чи потягне ваш комп’ютер Unity? Перевірка оцінює залізо за сімома сценаріями Unity: від 2D і шкільних проєктів до HDRP, VR та локального AI. Ця таблиця генерується з тих самих даних, що використовує сам інструмент.',
@@ -658,8 +680,8 @@ export const TRANSLATIONS = {
 
   ru: {
     langName: 'Русский',
-    metaTitle: 'Can I Run Unity? Системные требования Unity 6 — тест ПК',
-    metaDesc: 'Системные требования Unity 6 против вашего ПК за 3 секунды: GPU, CPU и RAM для 2D, URP, HDRP и VR. Прямо в браузере, без установки и бесплатно.',
+    metaTitle: 'Системные требования Unity 6: минимум и рекомендуемые',
+    metaDesc: 'Требования Unity 6 к ПК: 2D от 8 GB RAM, 3D URP 12-16 GB RAM и 4-6 GB VRAM, HDRP 16-32 GB и 8-12 GB VRAM. Проверьте свой ПК бесплатно за 3 секунды.',
     metaKeywords: 'потянет ли пк unity, системные требования unity 6, проверка пк для юнити, unity urp hdrp требования, unity vr требования, локальный ai unity, sivochka, figarist',
     navWorkflows: 'Сценарии',
     navMatrix: 'Матрица',
@@ -679,7 +701,7 @@ export const TRANSLATIONS = {
     ariaControls: 'Настройки характеристик ПК',
     localPill: '100% ЛОКАЛЬНО',
     heroKicker: 'ОТ UNITY-ДЕВА ДЛЯ UNITY-ДЕВОВ · 100% В БРАУЗЕРЕ',
-    heroTitle: 'Потянет ли мой ПК Unity?',
+    heroTitle: 'Системные требования Unity 6: потянет ли твой ПК?',
     heroLead: 'Проверь за секунду, какие игры в Unity потянет твой ПК: 2D, 3D, VR или AI-помощник прямо на компьютере. Без установки.',
     factWebgl: 'WebGL2 и WebGPU',
     factUnity: 'Unity 6 и 2022 LTS',
@@ -878,6 +900,17 @@ export const TRANSLATIONS = {
         a: 'Для 2D-проектов нет. В этой проверке сценарии 2D и «Школа / Обучение» требуют всего 8 ГБ RAM, 1 ГБ VRAM и видеокарту начального уровня, так что обычный школьный ноутбук — хороший старт. Более мощное железо важно для тяжёлого 3D, HDRP, VR и локального AI.'
       }
     ],
+    reqSummary: {
+      title: 'Системные требования Unity 6 коротко',
+      official: 'Официальный минимум: Windows 10 21H1+ (x64) или Windows 11 на Arm, macOS Big Sur 11+, Ubuntu 22.04 или 24.04; видеокарта с DirectX 10+, Metal или Vulkan.',
+      twoD: '2D и мобильные игры: {minRam} GB RAM (рекомендуется {recRam} GB), {minVram}-{recVram} GB VRAM.',
+      urp: '3D на URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
+      hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      docsBefore: 'Полный официальный список есть в ',
+      docsLabel: 'документации Unity 6',
+      docsAfter: '. Тест ниже сравнивает твой ПК с этими цифрами.',
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
     reqSection: {
       title: 'Системные требования Unity',
       intro: 'Потянет ли ваш компьютер Unity? Проверка оценивает железо по семи сценариям Unity: от 2D и школьных проектов до HDRP, VR и локального AI. Эта таблица генерируется из тех же данных, которые использует сам инструмент.',
@@ -986,8 +1019,8 @@ export const TRANSLATIONS = {
 
   ko: {
     langName: '한국어',
-    metaTitle: 'Can I Run Unity? Unity 6 시스템 요구 사항 PC 체크',
-    metaDesc: '내 PC가 Unity 6 시스템 요구 사항을 충족할까요? 2D, URP, HDRP, VR, 로컬 AI까지 GPU·CPU·RAM 사양을 브라우저에서 바로 확인하는 무료 유니티 검사기입니다. 설치도 서버 전송도 필요 없습니다.',
+    metaTitle: 'Unity 6 시스템 요구 사항: 최소·권장 사양 + PC 테스트',
+    metaDesc: 'Unity 6 PC 사양: 2D는 RAM 8GB부터, 3D URP는 RAM 12~16GB와 VRAM 4~6GB, HDRP는 RAM 16~32GB와 VRAM 8~12GB. 설치 없이 3초 만에 무료로 내 PC를 확인하세요.',
     metaKeywords: '유니티 사양, unity 6 권장사양, unity pc 호환성, unity urp hdrp 사양, unity vr 사양, 로컬 llm unity, sivochka, figarist',
     navWorkflows: '워크플로',
     navMatrix: '전체 매트릭스',
@@ -1007,7 +1040,7 @@ export const TRANSLATIONS = {
     ariaControls: '하드웨어 사양 설정',
     localPill: '100% 로컬 처리',
     heroKicker: 'UNITY 개발자가 만든 검사기 · 100% 로컬',
-    heroTitle: '내 PC에서 Unity가 돌아갈까?',
+    heroTitle: 'Unity 6 시스템 요구 사항: 내 PC에서 돌아갈까?',
     heroLead: '내 PC가 2D, 3D, VR, 오프라인 AI 도우미까지 어떤 Unity 게임을 만들 수 있는지 몇 초 만에 확인하세요. 설치가 필요 없습니다.',
     factWebgl: 'WebGL2 & WebGPU',
     factUnity: 'Unity 6 & 2022 LTS',
@@ -1206,6 +1239,17 @@ export const TRANSLATIONS = {
         a: '2D 프로젝트라면 필요하지 않습니다. 이 검사기에서 2D 및 학교/입문용 작업은 RAM 8GB, VRAM 1GB, 보급형 GPU만 요구하므로 일반 학교용 노트북으로도 충분히 시작할 수 있습니다. 고사양 3D, HDRP, VR, 로컬 AI에서는 더 강한 하드웨어가 중요합니다.'
       }
     ],
+    reqSummary: {
+      title: 'Unity 6 시스템 요구 사항 요약',
+      official: '공식 최소 사양: Windows 10 21H1 이상(x64) 또는 Arm용 Windows 11, macOS Big Sur 11 이상, Ubuntu 22.04 또는 24.04; DirectX 10 이상, Metal 또는 Vulkan을 지원하는 GPU.',
+      twoD: '2D·모바일: RAM {minRam}GB(권장 {recRam}GB), VRAM {minVram}~{recVram}GB.',
+      urp: 'URP 3D: RAM {minRam}~{recRam}GB, VRAM {minVram}~{recVram}GB, SSD.',
+      hdrp: 'HDRP: RAM {minRam}~{recRam}GB, VRAM {minVram}~{recVram}GB.',
+      docsBefore: '전체 공식 목록은 ',
+      docsLabel: 'Unity 6 문서',
+      docsAfter: '에서 볼 수 있습니다. 아래 검사는 내 PC를 이 수치와 비교합니다.',
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
     reqSection: {
       title: 'Unity 시스템 요구 사양',
       intro: '내 PC에서 Unity가 돌아갈까요? 이 검사기는 2D와 학교 수업용 프로젝트부터 HDRP, VR, 로컬 AI까지 Unity 작업 유형 7가지를 기준으로 하드웨어를 평가합니다. 아래 표는 도구가 실제로 사용하는 데이터에서 그대로 생성됩니다.',
@@ -1314,8 +1358,8 @@ export const TRANSLATIONS = {
 
   pl: {
     langName: 'Polski',
-    metaTitle: 'Can I Run Unity? Wymagania Unity 6 — test PC',
-    metaDesc: 'Sprawdź wymagania Unity 6 na swoim PC w sekundy: GPU, CPU i RAM dla 2D, URP, HDRP i VR oraz lokalnego AI. Za darmo, w przeglądarce, bez instalacji.',
+    metaTitle: 'Wymagania Unity 6: minimalne i zalecane + test PC',
+    metaDesc: 'Wymagania Unity 6 dla PC: 2D od 8 GB RAM, 3D URP 12-16 GB RAM i 4-6 GB VRAM, HDRP 16-32 GB i 8-12 GB VRAM. Sprawdź swój PC za darmo w 3 sekundy.',
     metaKeywords: 'czy pojdzie unity, wymagania unity 6, test pc unity, unity urp hdrp wymagania, unity vr wymagania, unity sentis gpu, lokalny llm unity rider, figarist, sivochka',
     navWorkflows: 'Scenariusze',
     navMatrix: 'Macierz',
@@ -1335,7 +1379,7 @@ export const TRANSLATIONS = {
     ariaControls: 'Kontrolki specyfikacji sprzętu',
     localPill: '100% LOKALNIE',
     heroKicker: 'OD DEWA UNITY DLA DEWÓW UNITY · 100% W PRZEGLĄDARCE',
-    heroTitle: 'Czy mój PC obsłuży Unity?',
+    heroTitle: 'Wymagania Unity 6: czy Twój PC da radę?',
     heroLead: 'Sprawdź w sekundy, jakie gry w Unity zbuduje Twój komputer: 2D, 3D, VR czy lokalny asystent AI do kodu. Bez instalacji.',
     factWebgl: 'WebGL2 i WebGPU',
     factUnity: 'Unity 6 i 2022 LTS',
@@ -1534,6 +1578,17 @@ export const TRANSLATIONS = {
         a: 'Do projektów 2D — nie. W tym teście scenariusze 2D oraz Szkolny / Startowy wymagają tylko 8 GB RAM, 1 GB VRAM i podstawowego GPU, więc zwykły laptop szkolny w zupełności wystarczy. Mocniejszy sprzęt ma znaczenie przy ciężkim 3D, HDRP, VR i lokalnym AI.'
       }
     ],
+    reqSummary: {
+      title: 'Wymagania Unity 6 w skrócie',
+      official: 'Oficjalne minimum: Windows 10 21H1+ (x64) lub Windows 11 na Arm, macOS Big Sur 11+, Ubuntu 22.04 lub 24.04; karta graficzna z DirectX 10+, Metal lub Vulkan.',
+      twoD: '2D i gry mobilne: {minRam} GB RAM (zalecane {recRam} GB), {minVram}-{recVram} GB VRAM.',
+      urp: '3D na URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
+      hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      docsBefore: 'Pełna oficjalna lista jest w ',
+      docsLabel: 'dokumentacji Unity 6',
+      docsAfter: '. Test poniżej porównuje Twój PC z tymi liczbami.',
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
     reqSection: {
       title: 'Wymagania systemowe Unity',
       intro: 'Czy Twój PC obsłuży Unity? Narzędzie ocenia sprzęt w siedmiu scenariuszach Unity — od projektów 2D i szkolnych po HDRP, VR i lokalne AI. Poniższa tabela powstaje z tych samych danych, których używa kalkulator.',
