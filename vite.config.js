@@ -5,7 +5,6 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: false,
-    minify: 'esbuild'
+    sourcemap: false
   }
 }));
