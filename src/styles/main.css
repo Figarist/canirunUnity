@@ -380,6 +380,7 @@ summary:focus-visible {
   width: min(calc(100% - 28px), 1180px);
   margin: 22px auto 64px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -763,6 +764,8 @@ summary:focus-visible {
 .milestone-pins {
   position: relative;
   height: 82px;
+  overflow-x: clip;
+  overflow-clip-margin: 6px;
 }
 
 .rig-pin {
@@ -1859,20 +1862,21 @@ tbody tr:hover { background: var(--surface-soft); }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 960px) {
-  .telemetry-top { grid-template-columns: 1fr; }
+  .telemetry-top { grid-template-columns: minmax(0, 1fr); }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .telemetry-lower { grid-template-columns: 1fr; }
+  .telemetry-lower { grid-template-columns: minmax(0, 1fr); }
   .findings-ticker { flex-direction: column; align-items: flex-start; }
   .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .two-col, .seo-bento-grid { grid-template-columns: 1fr; }
+  .two-col, .seo-bento-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-actions-wrap { align-items: flex-start; }
 }
 
 @media (max-width: 720px) {
   .nav-links { display: none; }
   .wf-micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wf-split { grid-template-columns: 1fr; }
-  .milestone-ticks { grid-template-columns: repeat(3, 1fr); row-gap: 8px; }
+  .wf-split { grid-template-columns: minmax(0, 1fr); }
+  .milestone-ticks { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+  .rig-pin__tag { max-width: 24vw; overflow: hidden; text-overflow: ellipsis; }
   .telemetry-card, .bento-card { padding: 18px 16px; }
   .local-badge { display: none; }
 }
