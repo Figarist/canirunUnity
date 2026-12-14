@@ -1393,7 +1393,7 @@ export const TRANSLATIONS = {
     presetSchool: 'Laptop szkolny',
     presetSchoolMeta: '8 GB · Intel UHD · SATA',
     presetMac: 'MacBook Air M2',
-    presetMacMeta: '8 GB Unified · Metal',
+    presetMacMeta: '8 GB pamięci zunifikowanej · Metal',
     presetIndie: 'PC Indie Dev',
     presetIndieMeta: '16 GB · RTX 3060 12G',
     presetPro: 'PC Pro 3D',
