@@ -72,6 +72,7 @@ const state = {
   browserDeviceMemory: null,
   detectedCores: 4,
   possibleHybridGpu: false,
+  gpuApprox: false,
   webgl2: false,
   webgpu: false,
   maxTextureSize: 0,
@@ -465,7 +466,11 @@ function renderEvaluation() {
 
   const hybridBanner = $('hybrid-gpu-banner');
   if (hybridBanner) {
-    if (state.possibleHybridGpu) {
+    const approxGpu = state.gpuApprox ? GPUS.find((g) => g.id === state.spec.gpuId) : null;
+    if (approxGpu) {
+      hybridBanner.hidden = false;
+      $('hybrid-gpu-text').textContent = fmt(dict.gpuApproxNote, { gpu: approxGpu.name });
+    } else if (state.possibleHybridGpu) {
       hybridBanner.hidden = false;
       $('hybrid-gpu-text').textContent = dict.hybridGpuNote;
     } else {
@@ -674,6 +679,7 @@ async function runAutoDetect() {
   state.browserDeviceMemory = detected.browserDeviceMemory;
   state.detectedCores = detected.cores;
   state.possibleHybridGpu = detected.possibleHybridGpu;
+  state.gpuApprox = Boolean(detected.gpuApprox);
   state.webgl2 = detected.webgl2;
   state.webgpu = detected.webgpu;
   state.maxTextureSize = detected.maxTextureSize;
@@ -695,6 +701,7 @@ function bindEvents() {
         if (gObj) {
           $('sel-vram').value = String(gObj.vram);
           if (!gObj.unified) state.possibleHybridGpu = false;
+          state.gpuApprox = false;
           if (state.ramInferred) {
             const reinferred = inferRamFromGpu(state.browserDeviceMemory, gObj, state.detectedCores);
             $('sel-ram').value = String(reinferred.ramGb);
@@ -744,6 +751,7 @@ function bindEvents() {
       };
       state.ramInferred = false;
       state.possibleHybridGpu = false;
+      state.gpuApprox = false;
       syncControlsFromState();
       renderEvaluation();
     });
