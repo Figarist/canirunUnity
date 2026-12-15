@@ -412,6 +412,44 @@ summary:focus-visible {
   max-width: min(66ch, 100%);
 }
 
+/* Wide screens: two columns, so the right half is not empty.
+   Left: eyebrow, H1, verdict and lead. Right: the short requirements
+   card. The buttons run under both columns on one line. The HTML order stays the same (H1 first for
+   search engines and screen readers); only the layout moves. */
+@media (min-width: 961px) {
+  .hero-band__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .hero-band__copy {
+    display: contents;
+  }
+
+  .hero-band__copy > * {
+    grid-column: 1;
+  }
+
+  .hero-band__copy > #req-summary {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+
+  #req-summary .req-summary {
+    margin-top: 0;
+  }
+
+  .hero-band__top > .hero-actions-wrap {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+    margin-top: 16px;
+  }
+}
+
 .home-eyebrow {
   display: inline-flex;
   align-items: center;
