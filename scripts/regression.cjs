@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 async function run() {
   const { matchGpuFromString, inferRamFromGpu } = await import('../src/data/hardware-db.js');
   const { evaluateSpec } = await import('../src/engine/evaluator.js');
-  const { cleanRendererName, mapCpuId } = await import('../src/engine/detector.js');
+  const { cleanRendererName, mapCpuId, resolveGpu } = await import('../src/engine/detector.js');
+  const { GPU_RENDERER_CORPUS } = require('./gpu-renderer-corpus.cjs');
   const { TRANSLATIONS } = await import('../src/i18n/translations.js');
 
   // 1. GPU WebGL string parsing
@@ -36,6 +37,80 @@ async function run() {
   const gtx970 = matchGpuFromString('NVIDIA GeForce GTX 970');
   assert.equal(gtx970.id, 'generic-dedicated');
   assert.equal(gtx970.tier, 3);
+
+  // 1c. Real-world renderer corpus (Windows ANGLE, macOS, Linux, Firefox, software)
+  const corpusFails = GPU_RENDERER_CORPUS.filter(([raw, expected]) => matchGpuFromString(cleanRendererName(raw) || raw).id !== expected);
+  assert.deepEqual(corpusFails, [], `GPU corpus mismatches:\n${corpusFails.map(([raw, exp]) => `${exp} <- ${raw}`).join('\n')}`);
+  assert.equal(
+    cleanRendererName('ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)'),
+    'NVIDIA GeForce RTX 4060 Laptop GPU'
+  );
+  assert.equal(cleanRendererName('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)'), 'Apple M2');
+
+  // 1d. Hybrid laptops: WebGL sees the iGPU, WebGPU (high-performance) sees the discrete card
+  const UHD = 'ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  const hyb4060 = resolveGpu({ webglRenderer: UHD, webgpu: { vendor: 'nvidia', architecture: 'lovelace' }, os: 'windows', cores: 16 });
+  assert.equal(hyb4060.gpu.id, 'rtx-4060-laptop');
+  assert.equal(hyb4060.approx, true);
+  assert.equal(hyb4060.possibleHybridGpu, false);
+
+  const hybArc = resolveGpu({
+    webglRenderer: 'ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+    webgpu: { vendor: 'nvidia', architecture: 'lovelace' },
+    os: 'windows',
+    cores: 22
+  });
+  assert.equal(hybArc.gpu.id, 'rtx-4060-laptop', 'Core Ultra Arc iGPU + RTX 40 must resolve to the RTX');
+
+  const arcOnly = resolveGpu({
+    webglRenderer: 'ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+    webgpu: { vendor: 'intel', architecture: 'xe-lpg' },
+    os: 'windows',
+    cores: 22
+  });
+  assert.equal(arcOnly.gpu.id, 'intel-arc-igpu');
+  assert.equal(arcOnly.possibleHybridGpu, true, 'Arc iGPU laptops must get the hybrid hint');
+
+  const exactLaptop = resolveGpu({
+    webglRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+    webgpu: { vendor: 'nvidia', architecture: 'lovelace' },
+    os: 'windows',
+    cores: 16
+  });
+  assert.equal(exactLaptop.gpu.id, 'rtx-4060-laptop');
+  assert.equal(exactLaptop.approx, false);
+
+  const exactViaWebgpu = resolveGpu({ webglRenderer: UHD, webgpu: { vendor: 'nvidia', description: 'NVIDIA GeForce RTX 4060 Laptop GPU' }, cores: 16 });
+  assert.equal(exactViaWebgpu.gpu.id, 'rtx-4060-laptop');
+  assert.equal(exactViaWebgpu.approx, false);
+
+  const amdApu = resolveGpu({
+    webglRenderer: 'ANGLE (AMD, AMD Radeon(TM) 780M (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+    webgpu: { vendor: 'amd', architecture: 'rdna-3' },
+    os: 'windows',
+    cores: 16
+  });
+  assert.equal(amdApu.gpu.id, 'radeon-780m', 'AMD WebGPU adapter on an AMD APU is the same iGPU');
+  assert.equal(amdApu.possibleHybridGpu, true);
+
+  const intelPlusAmd = resolveGpu({ webglRenderer: UHD, webgpu: { vendor: 'amd', architecture: 'rdna-2' }, cores: 12 });
+  assert.equal(intelPlusAmd.gpu.id, 'rx-6600m');
+  assert.equal(intelPlusAmd.approx, true);
+
+  const firefoxMasked = resolveGpu({ webglRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar', webgpu: {}, cores: 16 });
+  assert.equal(firefoxMasked.approx, true, 'Firefox rounded renderer names must be flagged as approximate');
+
+  const firefoxMaskedPlusWebgpu = resolveGpu({
+    webglRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar',
+    webgpu: { vendor: 'nvidia', architecture: 'ampere' },
+    cores: 16
+  });
+  assert.equal(firefoxMaskedPlusWebgpu.gpu.id, 'rtx-3060-laptop');
+
+  const mac = resolveGpu({ webglRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', webgpu: { vendor: 'apple', architecture: 'metal-3' }, os: 'macos_arm', cores: 8 });
+  assert.equal(mac.gpu.id, 'apple-m2');
+  assert.equal(mac.approx, false);
+  assert.equal(mac.possibleHybridGpu, false);
 
   // 2. Smart RAM heuristic & Apple Silicon CPU mapping
   const inferredPro = inferRamFromGpu(8, rtx4070s);
