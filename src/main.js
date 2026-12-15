@@ -116,11 +116,16 @@ function showToast(msg) {
 function animateScore(target) {
   const el = $('score-num');
   if (!el) return;
+  const ring = $('score-ring');
+  const show = (val) => {
+    el.textContent = String(val);
+    if (ring) ring.style.setProperty('--p', String(val));
+  };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start = state.displayedScore;
   if (reduced || start === target) {
     state.displayedScore = target;
-    el.textContent = String(target);
+    show(target);
     return;
   }
   cancelAnimationFrame(animateScore._raf);
@@ -130,7 +135,7 @@ function animateScore(target) {
     const p = Math.min(1, (now - t0) / dur);
     const eased = 1 - Math.pow(1 - p, 3);
     const val = Math.round(start + (target - start) * eased);
-    el.textContent = String(val);
+    show(val);
     if (p < 1) {
       animateScore._raf = requestAnimationFrame(step);
     } else {
@@ -429,8 +434,6 @@ function renderEvaluation() {
   // 4 KPI Tiles
   const kpis = res.summaryKpis;
   if (kpis) {
-    $('kpi-milestone').textContent = (dict.milestoneLabels && dict.milestoneLabels[kpis.furthestMilestone]) || kpis.furthestMilestone;
-    $('kpi-targets').textContent = fmt(dict.kpiTargetsFmt, { ok: kpis.compatibleCount, total: kpis.totalTargets });
     if (kpis.primaryBottleneck.key === 'none') {
       $('kpi-bottleneck').textContent = dict.kpiNone;
     } else if (kpis.primaryBottleneck.key === 'os') {
@@ -442,7 +445,6 @@ function renderEvaluation() {
         : kpis.primaryBottleneck.value;
       $('kpi-bottleneck').textContent = bKey === 'disk' ? bVal : `${bKey.toUpperCase()} (${bVal})`;
     }
-    $('kpi-ai').textContent = (dict.aiCeilings && dict.aiCeilings[kpis.aiCeiling]) || kpis.aiCeiling;
   }
 
   renderMilestoneTrack(res, dict);
