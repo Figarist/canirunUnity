@@ -50,7 +50,6 @@ async function run() {
     if (!html.includes(SUMMARY_MARKER)) throw new Error('Missing STATIC_SUMMARY marker in dist/index.html');
     return html
       .replace(/<span data-i18n="heroTitle">[^<]*<\/span>/, () => `<span data-i18n="heroTitle">${escapeText(dict.heroTitle)}</span>`)
-      .replace(/<p class="hero-lead" data-i18n="heroLead">[^<]*<\/p>/, () => `<p class="hero-lead" data-i18n="heroLead">${escapeText(dict.heroLead)}</p>`)
       .replace(SUMMARY_MARKER, () => renderSummaryHtml(lang, dict));
   };
 
