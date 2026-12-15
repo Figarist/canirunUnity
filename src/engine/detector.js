@@ -1,4 +1,4 @@
-import { CPUS, matchGpuFromString, inferRamFromGpu } from '../data/hardware-db.js';
+import { CPUS, GPUS, matchGpuFromString, inferRamFromGpu } from '../data/hardware-db.js';
 
 function detectOs() {
   const ua = (navigator.userAgent || '').toLowerCase();
@@ -43,28 +43,107 @@ function getWebGLInfo() {
 
 async function getWebGPUInfo() {
   try {
-    if (!navigator.gpu) return { supported: false, description: '' };
+    if (!navigator.gpu) return { supported: false };
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-    if (!adapter) return { supported: false, description: '' };
+    if (!adapter) return { supported: false };
     const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : {});
+    // Browsers usually expose only vendor + architecture (e.g. "nvidia" + "lovelace");
+    // device/description stay empty unless developer flags are on.
     return {
       supported: true,
-      description: [info.vendor, info.architecture, info.device, info.description].filter(Boolean).join(' ')
+      vendor: info.vendor || '',
+      architecture: info.architecture || '',
+      device: info.device || '',
+      description: info.description || ''
     };
   } catch {
-    return { supported: false, description: '' };
+    return { supported: false };
   }
 }
 
 export function cleanRendererName(raw = '') {
-  return raw
+  return String(raw)
+    .replace(/,\s*or similar\s*$/i, '') // Firefox privacy-rounded names
     .replace(/^ANGLE\s*\(/i, '')
     .replace(/\)$/g, '')
-    .replace(/Direct3D11\s+vs_\d+_\d+\s+ps_\d+_\d+/gi, '')
+    .replace(/,\s*(D3D9|D3D11|D3D12)\s*$/i, '')
+    .replace(/,\s*Unspecified Version\s*$/i, '')
+    .replace(/Direct3D(9Ex|11|12)?\s+vs_\d+_\d+\s+ps_\d+_\d+/gi, '')
+    .replace(/\(0x[0-9a-f]{4,8}\)/gi, '') // PCI device id
+    .replace(/ANGLE\s+Metal\s+Renderer:\s*/gi, '')
+    .replace(/\/PCIe\/SSE2/gi, '')
     .replace(/OpenGL\s+Engine/gi, '')
-    .replace(/\b(NVIDIA|AMD|Intel)\s*,\s*/gi, '')
+    .replace(/^\s*(NVIDIA|AMD|ATI Technologies Inc\.|Intel Inc\.|Intel|Apple)\s*,\s*/i, '')
+    .replace(/\s+,/g, ',')
     .replace(/\s+/g, ' ')
+    .replace(/[\s,]+$/g, '')
     .trim();
+}
+
+// When WebGPU only reveals vendor + architecture, pick the most common card of that
+// generation as a close guess. Hybrid laptops are the main case, so laptop models are used.
+const WEBGPU_FAMILY_GUESS = {
+  nvidia: {
+    blackwell: 'rtx-5060-laptop',
+    lovelace: 'rtx-4060-laptop',
+    ampere: 'rtx-3060-laptop',
+    turing: 'gtx-1660-mobile',
+    pascal: 'gtx-1060'
+  },
+  amd: {
+    'rdna-4': 'rx-9060',
+    'rdna-3': 'rx-7600s',
+    'rdna-2': 'rx-6600m',
+    'rdna-1': 'rx-5700'
+  }
+};
+
+function gpuFromWebgpu(webgpu = {}, webglGpu) {
+  const name = [webgpu.description, webgpu.device].filter(Boolean).join(' ');
+  if (name) {
+    const exact = matchGpuFromString(cleanRendererName(name));
+    if (exact && exact.vendor !== 'Generic' && exact.id !== 'intel-uhd') return { gpu: exact, guess: false };
+  }
+  const vendor = String(webgpu.vendor || '').toLowerCase();
+  const arch = String(webgpu.architecture || '').toLowerCase();
+  // An AMD WebGPU adapter may be the same Radeon iGPU WebGL already sees, so only
+  // trust it as a second card when WebGL reports a different vendor.
+  if (vendor === 'amd' && webglGpu?.vendor === 'AMD') return null;
+  const id = WEBGPU_FAMILY_GUESS[vendor]?.[arch];
+  if (id) return { gpu: GPUS.find((g) => g.id === id), guess: true };
+  if (vendor === 'nvidia') return { gpu: GPUS.find((g) => g.id === 'generic-dedicated'), guess: true };
+  return null;
+}
+
+// Pure decision logic (unit-tested in scripts/regression.cjs).
+export function resolveGpu({ webglRenderer = '', webgpu = {}, os = 'windows', cores = 0 } = {}) {
+  const masked = /,\s*or similar\s*$/i.test(webglRenderer);
+  const cleanedWebgl = cleanRendererName(webglRenderer);
+  const webglGpu = matchGpuFromString(cleanedWebgl || webglRenderer);
+  const fromWebgpu = gpuFromWebgpu(webgpu, webglGpu);
+
+  let gpu = webglGpu;
+  let approx = masked;
+  let rawRenderer = cleanedWebgl || 'WebGL Generic';
+  const webglIsIntegrated = webglGpu.unified && webglGpu.vendor !== 'Apple';
+
+  if (
+    fromWebgpu &&
+    (webglIsIntegrated || masked) &&
+    !fromWebgpu.gpu.unified &&
+    fromWebgpu.gpu.tier > webglGpu.tier
+  ) {
+    gpu = fromWebgpu.gpu;
+    approx = approx || fromWebgpu.guess;
+    const webgpuLabel = [webgpu.vendor, webgpu.architecture, webgpu.device, webgpu.description].filter(Boolean).join(' ');
+    rawRenderer = `${cleanedWebgl || 'WebGL'} + WebGPU: ${webgpuLabel}`;
+  }
+
+  const possibleHybridGpu = Boolean(
+    !approx && (os === 'windows' || os === 'linux') && gpu.unified && gpu.vendor !== 'Apple' && cores >= 12
+  );
+
+  return { gpu, rawRenderer, approx, possibleHybridGpu };
 }
 
 export function runQuickCpuMicroBench(durationMs = 80) {
@@ -98,30 +177,16 @@ export function mapCpuId(cores, opsPerMs, os = 'windows') {
 export async function detectHardware() {
   const webgl = getWebGLInfo();
   const webgpu = await getWebGPUInfo();
-  const cleanedWebgl = cleanRendererName(webgl.renderer);
-  const cleanedWebgpu = cleanRendererName(webgpu.description);
-  const webglGpu = matchGpuFromString(cleanedWebgl || webgl.renderer);
-  const webgpuGpu = webgpu.description ? matchGpuFromString(cleanedWebgpu || webgpu.description) : null;
-
-  let gpu = webglGpu;
-  let rawRenderer = cleanedWebgl || webgl.renderer || cleanedWebgpu || webgpu.description || 'WebGL Generic';
-  if (
-    webglGpu.unified &&
-    webglGpu.vendor !== 'Apple' &&
-    webgpuGpu &&
-    !webgpuGpu.unified &&
-    webgpuGpu.tier > webglGpu.tier
-  ) {
-    gpu = webgpuGpu;
-    rawRenderer = cleanedWebgpu || webgpu.description || rawRenderer;
-  }
 
   let os = detectOs();
-  if (os === 'macos_arm' && /Intel/i.test(webgl.renderer || webgpu.description)) {
+  if (os === 'macos_arm' && /Intel/i.test(webgl.renderer || webgpu.vendor || '')) {
     os = 'macos_intel';
   }
 
   const cores = navigator.hardwareConcurrency || 4;
+  const resolved = resolveGpu({ webglRenderer: webgl.renderer, webgpu, os, cores });
+  const gpu = resolved.gpu;
+  const rawRenderer = resolved.rawRenderer;
   const micro = runQuickCpuMicroBench(60);
   const cpuId = mapCpuId(cores, micro.opsPerMs, os);
 
@@ -134,9 +199,7 @@ export async function detectHardware() {
     vramGb = Math.max(4, Math.round(ramInfo.ramGb * 0.65));
   }
 
-  const possibleHybridGpu = Boolean(
-    (os === 'windows' || os === 'linux') && gpu.unified && gpu.vendor !== 'Apple' && cores >= 12
-  );
+  const possibleHybridGpu = resolved.possibleHybridGpu;
 
   return {
     os,
@@ -148,6 +211,7 @@ export async function detectHardware() {
     ramInferred: ramInfo.inferred,
     browserDeviceMemory,
     possibleHybridGpu,
+    gpuApprox: resolved.approx,
     diskId: gpu.tier >= 5 || os === 'macos_arm' ? 'nvme' : 'sata',
     ideId: ramInfo.ramGb >= 16 ? 'rider' : 'vscode',
     rawRenderer,
