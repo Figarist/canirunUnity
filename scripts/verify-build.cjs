@@ -48,6 +48,7 @@ for (const rc of routeChecks) {
   assert.ok(html.includes('data-goatcounter="/m/e"'), `${rc.file} missing GoatCounter`);
   assert.ok(html.includes('"@type": "WebApplication"'), `${rc.file} missing WebApplication JSON-LD`);
   assert.ok(html.includes('"@type": "FAQPage"'), `${rc.file} missing FAQPage JSON-LD`);
+  assert.ok(/"datePublished": "\d{4}-\d{2}-\d{2}",\s*"dateModified": "\d{4}-\d{2}-\d{2}"/.test(html), `${rc.file} missing datePublished/dateModified in JSON-LD`);
   const qCount = (html.match(/"@type": "Question"/g) || []).length;
   assert.equal(qCount, 12, `${rc.file} expected 12 FAQ Questions in JSON-LD, got ${qCount}`);
   assert.ok(html.includes('hreflang="uk"'), `${rc.file} missing uk hreflang`);

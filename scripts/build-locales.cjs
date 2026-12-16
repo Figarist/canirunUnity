@@ -21,6 +21,14 @@ function injectFaqJsonLd(html, faqItems) {
   return html.replace(/"@type": "FAQPage",\s*"@id": "([^"]+)",\s*"mainEntity": \[\s*\]/, `"@type": "FAQPage",\n        "@id": "$1",\n        "mainEntity": ${JSON.stringify(entities, null, 8).replace(/\n/g, '\n        ')}`);
 }
 
+// dateModified is stamped at build time (UTC date) right after the fixed datePublished.
+function injectDateModified(html) {
+  const re = /("datePublished": "\d{4}-\d{2}-\d{2}",)/;
+  if (!re.test(html)) throw new Error('Missing datePublished in WebApplication JSON-LD');
+  const today = new Date().toISOString().slice(0, 10);
+  return html.replace(re, (m) => `${m}\n        "dateModified": "${today}",`);
+}
+
 async function run() {
   const translationsUrl = pathToFileURL(path.resolve(__dirname, '..', 'src', 'i18n', 'translations.js')).href;
   const { TRANSLATIONS } = await import(translationsUrl);
@@ -28,7 +36,7 @@ async function run() {
     pathToFileURL(path.resolve(__dirname, '..', 'src', 'content', 'static-requirements.js')).href
   );
 
-  const rawBaseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
+  const rawBaseHtml = injectDateModified(fs.readFileSync(baseHtmlPath, 'utf8'));
 
   const injectPrivacyLink = (html, dict) => html.replace(
     /<a id="footer-privacy" href="[^"]*" data-i18n="footerPrivacy">[^<]*<\/a>/,
