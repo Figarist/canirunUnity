@@ -1,8 +1,8 @@
 export const TRANSLATIONS = {
   en: {
     langName: 'English',
-    metaTitle: 'Unity 6 System Requirements: Min vs Recommended + PC Test',
-    metaDesc: 'Unity 6 PC specs: 2D from 8 GB RAM, 3D URP 12-16 GB RAM and 4-6 GB VRAM, HDRP 16-32 GB and 8-12 GB VRAM. Check your PC free in 3 seconds.',
+    metaTitle: 'Unity 6 System Requirements: Can Your PC Run It? (Free Test)',
+    metaDesc: 'Test if your PC can run Unity 6 (2D, 3D URP, HDRP, VR) in 3 seconds. Instant browser GPU/RAM/CPU check with a 0-100 score & bottleneck finder — free.',
     metaKeywords: 'can i run unity, unity 6 system requirements, unity pc checker, unity urp hdrp hardware, unity vr requirements, unity sentis gpu, local llm unity rider, figarist, sivochka',
     navWorkflows: 'Workflows',
     navMatrix: 'Matrix',
@@ -342,8 +342,8 @@ export const TRANSLATIONS = {
 
   uk: {
     langName: 'Українська',
-    metaTitle: 'Системні вимоги Unity 6: мінімум і рекомендовані + тест ПК',
-    metaDesc: 'Вимоги Unity 6 до ПК: 2D від 8 GB RAM, 3D URP 12-16 GB RAM і 4-6 GB VRAM, HDRP 16-32 GB і 8-12 GB VRAM. Перевір свій ПК безкоштовно за 3 секунди.',
+    metaTitle: 'Системні вимоги Unity 6: чи потягне твій ПК? (Тест за 3с)',
+    metaDesc: 'Перевір за 3 секунди, чи потягне твій ПК Unity 6 (2D, 3D URP, HDRP, VR). Автовизначення GPU/RAM/CPU в браузері, оцінка 0-100 та пошук слабкого місця.',
     metaKeywords: 'чи потягне пк unity, системні вимоги unity 6, перевірка пк для юніті, unity urp hdrp вимоги, unity vr вимоги, unity sentis локальний ai, sivochka, figarist',
     navWorkflows: 'Сценарії',
     navMatrix: 'Матриця',
@@ -682,8 +682,8 @@ export const TRANSLATIONS = {
 
   ru: {
     langName: 'Русский',
-    metaTitle: 'Системные требования Unity 6: минимум и рекомендуемые',
-    metaDesc: 'Требования Unity 6 к ПК: 2D от 8 GB RAM, 3D URP 12-16 GB RAM и 4-6 GB VRAM, HDRP 16-32 GB и 8-12 GB VRAM. Проверьте свой ПК бесплатно за 3 секунды.',
+    metaTitle: 'Системные требования Unity 6: потянет ли ПК? (Тест за 3с)',
+    metaDesc: 'Проверь за 3 секунды, потянет ли твой ПК Unity 6 (2D, 3D URP, HDRP, VR). Автотест GPU/RAM/CPU в браузере, оценка 0-100 и поиск узкого места онлайн.',
     metaKeywords: 'потянет ли пк unity, системные требования unity 6, проверка пк для юнити, unity urp hdrp требования, unity vr требования, локальный ai unity, sivochka, figarist',
     navWorkflows: 'Сценарии',
     navMatrix: 'Матрица',
@@ -1022,8 +1022,8 @@ export const TRANSLATIONS = {
 
   ko: {
     langName: '한국어',
-    metaTitle: 'Unity 6 시스템 요구 사항: 최소·권장 사양 + PC 테스트',
-    metaDesc: 'Unity 6 PC 사양: 2D는 RAM 8GB부터, 3D URP는 RAM 12~16GB와 VRAM 4~6GB, HDRP는 RAM 16~32GB와 VRAM 8~12GB. 설치 없이 3초 만에 무료로 내 PC를 확인하세요.',
+    metaTitle: 'Unity 6 시스템 요구 사항: 내 PC로 돌아갈까? (3초 무료 테스트)',
+    metaDesc: '설치 없이 3초 만에 내 PC가 Unity 6(2D·3D URP·HDRP·VR)를 돌릴 수 있는지 무료로 확인하세요. 브라우저에서 GPU·RAM·CPU를 자동 분석해 0~100 점수와 병목 구간, 업그레이드 방향까지 바로 알려줍니다.',
     metaKeywords: '유니티 사양, unity 6 권장사양, unity pc 호환성, unity urp hdrp 사양, unity vr 사양, 로컬 llm unity, sivochka, figarist',
     navWorkflows: '워크플로',
     navMatrix: '전체 매트릭스',
@@ -1362,8 +1362,8 @@ export const TRANSLATIONS = {
 
   pl: {
     langName: 'Polski',
-    metaTitle: 'Wymagania Unity 6: minimalne i zalecane + test PC',
-    metaDesc: 'Wymagania Unity 6 dla PC: 2D od 8 GB RAM, 3D URP 12-16 GB RAM i 4-6 GB VRAM, HDRP 16-32 GB i 8-12 GB VRAM. Sprawdź swój PC za darmo w 3 sekundy.',
+    metaTitle: 'Wymagania Unity 6: czy Twój PC je udźwignie? (Test w 3s)',
+    metaDesc: 'Sprawdź w 3 sekundy, czy Twój PC obsłuży Unity 6 (2D, 3D URP, HDRP, VR). Darmowy test GPU/RAM/CPU w przeglądarce z oceną 0-100 i analizą wąskich gardeł.',
     metaKeywords: 'czy pojdzie unity, wymagania unity 6, test pc unity, unity urp hdrp wymagania, unity vr wymagania, unity sentis gpu, lokalny llm unity rider, figarist, sivochka',
     navWorkflows: 'Scenariusze',
     navMatrix: 'Macierz',
