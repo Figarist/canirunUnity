@@ -274,7 +274,7 @@ async function run() {
   }
   const editorSize = UNITY_SIZE.rows.find((r) => r.id === 'editor');
   const ruNum = (n) => n.toFixed(1).replace('.', ',');
-  assert.ok(TRANSLATIONS.ru.metaTitle.includes(`${Math.round(editorSize.disk)} до ${Math.round(UNITY_SIZE.total.disk)} ГБ`), 'RU title out of sync with unity-size.js');
+  assert.ok(TRANSLATIONS.ru.metaTitle.includes(`${Math.round(editorSize.disk)} ГБ, с модулями ${Math.round(UNITY_SIZE.total.disk)} ГБ`), 'RU title out of sync with unity-size.js');
   for (const n of [editorSize.download, editorSize.disk]) {
     assert.ok(TRANSLATIONS.ru.metaDesc.includes(`${ruNum(n)} ГБ`), `RU description out of sync with unity-size.js: ${n}`);
   }

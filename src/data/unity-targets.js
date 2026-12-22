@@ -32,7 +32,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-multiplayer',
     icon: 'users',
-    recommendedVersion: 'Unity 6000.3 + PurrNet / Netcode',
+    recommendedVersion: 'Unity 6000.3 LTS + PurrNet / Netcode',
     pipeline: 'URP 3D + 2x Play Mode',
     minRam: 16,
     recRam: 32,
@@ -47,7 +47,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-hdrp',
     icon: 'sparkles',
-    recommendedVersion: 'Unity 6000.3 (HDRP 17.x)',
+    recommendedVersion: 'Unity 6000.3 LTS (HDRP 17.x)',
     pipeline: 'HDRP + Volumetric Fog + RT',
     minRam: 16,
     recRam: 32,
