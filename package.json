@@ -16,6 +16,6 @@
   "author": "Ihor Sivochka (Figarist)",
   "license": "MIT",
   "devDependencies": {
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   }
 }
