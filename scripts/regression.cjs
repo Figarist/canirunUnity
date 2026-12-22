@@ -237,7 +237,8 @@ async function run() {
   const fs = require('node:fs');
   const path = require('node:path');
   const { WORKFLOWS, MATRIX_TARGETS } = await import('../src/data/unity-targets.js');
-  const { renderRequirementsHtml, renderSummaryHtml } = await import('../src/content/static-requirements.js');
+  const { UNITY_SIZE } = await import('../src/data/unity-size.js');
+  const { renderRequirementsHtml, renderSummaryHtml, renderSizeHtml } = await import('../src/content/static-requirements.js');
   const reqKeys = Object.keys(TRANSLATIONS.en.reqSection).sort();
   for (const lang of ['en', 'uk', 'ru', 'ko', 'pl']) {
     const rs = TRANSLATIONS[lang].reqSection;
@@ -246,7 +247,14 @@ async function run() {
     assert.equal(rs.notes.length, TRANSLATIONS.en.reqSection.notes.length, `reqSection.notes length for ${lang}`);
     const html = renderRequirementsHtml(lang, TRANSLATIONS[lang]);
     assert.ok(!/\{\w+\}/.test(html), `Unfilled placeholder in static requirements (${lang})`);
-    assert.equal((html.match(/<tr><td>/g) || []).length, WORKFLOWS.length, `Requirements table rows (${lang})`);
+    assert.equal((html.match(/<tr><td>/g) || []).length, WORKFLOWS.length + UNITY_SIZE.rows.length + 1, `Requirements + size table rows (${lang})`);
+    const ss = TRANSLATIONS[lang].sizeSection;
+    const sizeHtml = renderSizeHtml(lang, TRANSLATIONS[lang]);
+    assert.deepEqual(Object.keys(ss.rows), UNITY_SIZE.rows.map((r) => r.id), `sizeSection.rows mismatch for ${lang}`);
+    assert.equal(ss.cols.length, 3, `sizeSection.cols length for ${lang}`);
+    assert.equal(ss.notes.length, TRANSLATIONS.en.sizeSection.notes.length, `sizeSection.notes length for ${lang}`);
+    assert.equal((sizeHtml.match(/<tr><td>/g) || []).length, UNITY_SIZE.rows.length + 1, `Size table rows (${lang})`);
+    assert.ok(sizeHtml.includes(UNITY_SIZE.version), `Size block must name the Unity version (${lang})`);
     const t = TRANSLATIONS[lang];
     assert.ok([...t.metaTitle].length <= 60, `metaTitle > 60 chars for ${lang}`);
     // Titles lead with the search phrase (Unity 6 system requirements); the brand stays in the logo, og:site_name and JSON-LD.
@@ -254,13 +262,25 @@ async function run() {
     assert.ok(t.heroTitle.includes('Unity 6'), `heroTitle (H1) must name Unity 6 for ${lang}`);
     const summary = renderSummaryHtml(lang, t);
     assert.ok(!/\{\w+\}/.test(summary), `Unfilled placeholder in requirements summary (${lang})`);
-    assert.equal((summary.match(/<li>/g) || []).length, 4, `Requirements summary items (${lang})`);
+    assert.equal((summary.match(/<li>/g) || []).length, 5, `Requirements summary items (${lang})`);
     const dl = [...t.metaDesc].length;
     assert.ok(dl >= 120 && dl <= 155, `metaDesc length ${dl} out of 120-155 for ${lang}`);
   }
 
-  // New FAQ numbers must match the tool's own Unity 6.0 LTS target
-  const u6 = MATRIX_TARGETS.find((m) => m.id === 'unity-6-lts');
+  // Size rows must add up to the total (rounding tolerance), and the RU meta must quote the same numbers
+  for (const key of ['download', 'disk']) {
+    const sum = UNITY_SIZE.rows.reduce((acc, r) => acc + r[key], 0);
+    assert.ok(Math.abs(sum - UNITY_SIZE.total[key]) < 0.25, `Unity size total (${key}) does not match its rows`);
+  }
+  const editorSize = UNITY_SIZE.rows.find((r) => r.id === 'editor');
+  const ruNum = (n) => n.toFixed(1).replace('.', ',');
+  assert.ok(TRANSLATIONS.ru.metaTitle.includes(`${Math.round(editorSize.disk)} до ${Math.round(UNITY_SIZE.total.disk)} ГБ`), 'RU title out of sync with unity-size.js');
+  for (const n of [editorSize.download, editorSize.disk]) {
+    assert.ok(TRANSLATIONS.ru.metaDesc.includes(`${ruNum(n)} ГБ`), `RU description out of sync with unity-size.js: ${n}`);
+  }
+
+  // FAQ numbers must match the tool's own current Unity 6 LTS target
+  const u6 = MATRIX_TARGETS.find((m) => m.id === 'unity-6-latest');
   const faqU6 = TRANSLATIONS.en.faqItems.find((f) => f.q.includes('minimum system requirements for Unity 6')).a;
   for (const frag of [`${u6.minRam} GB RAM`, `${u6.minVram} GB VRAM`, `tier ${u6.minGpu} of 10`, `${u6.recRam} GB RAM`, `${u6.recVram} GB VRAM`, `tier ${u6.recGpu}`]) {
     assert.ok(faqU6.includes(frag), `Unity 6 FAQ out of sync with unity-targets.js: missing "${frag}"`);
