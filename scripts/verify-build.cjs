@@ -56,7 +56,8 @@ for (const rc of routeChecks) {
   // Static (no-JS) requirements section and consistent meta tags
   assert.ok(html.includes(`data-static-requirements="${rc.lang}"`), `${rc.file} missing static requirements section`);
   assert.ok(!html.includes('<!--STATIC_REQUIREMENTS-->'), `${rc.file} still has the requirements marker`);
-  assert.ok((html.match(/<h2 id="(req|how|learn)-heading">/g) || []).length === 3, `${rc.file} expected 3 static H2 headings`);
+  assert.ok((html.match(/<h2 id="(size|req|how|learn)-heading">/g) || []).length === 4, `${rc.file} expected 4 static H2 headings`);
+  assert.ok(html.includes(`data-static-size="${rc.lang}"`), `${rc.file} missing static Unity size block`);
   assert.ok(html.includes(`data-static-summary="${rc.lang}"`), `${rc.file} missing static requirements summary`);
   assert.ok(!html.includes('<!--STATIC_SUMMARY-->'), `${rc.file} still has the summary marker`);
   const h1 = (html.match(/<h1 id="hero-title"[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
@@ -97,7 +98,7 @@ for (const rc of routeChecks) {
 const { TRANSLATIONS } = await import(pathToFileURL(path.resolve(__dirname, '..', 'src', 'i18n', 'translations.js')).href);
 const ALL_LOCALES = ['en', 'uk', 'ru', 'ko', 'pl'];
 const baseKeys = Object.keys(TRANSLATIONS.en).sort();
-const nestedObjects = ['wfNames', 'bottlenecks', 'doctorTipsMap', 'verdicts', 'reqSection', 'reqSummary', 'heroVerdicts', 'milestoneLabels', 'aiCeilings', 'strengths'];
+const nestedObjects = ['wfNames', 'bottlenecks', 'doctorTipsMap', 'verdicts', 'reqSection', 'reqSummary', 'sizeSection', 'heroVerdicts', 'milestoneLabels', 'aiCeilings', 'strengths'];
 const ukCyrillicRe = /[єіїґЄІЇҐ]/;
 
 for (const lang of ALL_LOCALES) {

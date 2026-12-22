@@ -2,7 +2,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-2d-mobile',
     icon: 'smartphone',
-    recommendedVersion: 'Unity 6000.0 LTS / 2022.3 LTS',
+    recommendedVersion: 'Unity 6000.7 LTS / 2022.3 LTS',
     pipeline: 'URP 2D / Built-in',
     minRam: 8,
     recRam: 16,
@@ -17,7 +17,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-3d-indie',
     icon: 'box',
-    recommendedVersion: 'Unity 6000.3 (Unity 6)',
+    recommendedVersion: 'Unity 6000.7 LTS (Unity 6)',
     pipeline: 'URP 3D + Shader Graph',
     minRam: 12,
     recRam: 16,
@@ -32,7 +32,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-multiplayer',
     icon: 'users',
-    recommendedVersion: 'Unity 6000.3 + PurrNet / Netcode',
+    recommendedVersion: 'Unity 6000.3 LTS + PurrNet / Netcode',
     pipeline: 'URP 3D + 2x Play Mode',
     minRam: 16,
     recRam: 32,
@@ -47,7 +47,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-hdrp',
     icon: 'sparkles',
-    recommendedVersion: 'Unity 6000.3 (HDRP 17.x)',
+    recommendedVersion: 'Unity 6000.3 LTS (HDRP 17.x)',
     pipeline: 'HDRP + Volumetric Fog + RT',
     minRam: 16,
     recRam: 32,
@@ -62,7 +62,7 @@ export const WORKFLOWS = [
   {
     id: 'wf-xr',
     icon: 'glasses',
-    recommendedVersion: 'Unity 6000.0 LTS + OpenXR / PICO',
+    recommendedVersion: 'Unity 6000.3 LTS + OpenXR / PICO',
     pipeline: 'URP Single-Pass Stereo',
     minRam: 16,
     recRam: 32,
@@ -111,15 +111,15 @@ export const MATRIX_TARGETS = [
   {
     id: 'unity-6-latest',
     category: 'versions',
-    name: 'Unity 6.3 / 6.6 (6000.x)',
-    badge: 'Latest',
+    name: 'Unity 6.7 LTS / 6.3 LTS (6000.x)',
+    badge: 'LTS',
     minRam: 8, recRam: 16, minVram: 2, recVram: 6, minCpu: 3, recCpu: 6, minGpu: 3, recGpu: 6, needsNvme: true
   },
   {
     id: 'unity-6-lts',
     category: 'versions',
-    name: 'Unity 6.0 LTS (6000.0)',
-    badge: 'LTS',
+    name: 'Unity 6.0 (6000.0)',
+    badge: 'Older',
     minRam: 8, recRam: 16, minVram: 2, recVram: 4, minCpu: 3, recCpu: 6, minGpu: 2, recGpu: 5, needsNvme: false
   },
   {
