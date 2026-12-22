@@ -215,7 +215,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'What are the minimum system requirements for Unity 6?',
-        a: 'Unity publishes its own official requirements, so check the Unity documentation for those. This checker uses its own thresholds: for Unity 6.0 LTS it expects at least 8 GB RAM, 2 GB VRAM and GPU tier 2 of 10, and recommends 16 GB RAM, 4 GB VRAM and GPU tier 5 for a smooth Scene View.'
+        a: 'Unity publishes its own official requirements, so check the Unity documentation for those. This checker uses its own thresholds: for Unity 6.7 LTS it expects at least 8 GB RAM, 2 GB VRAM and GPU tier 3 of 10, and recommends 16 GB RAM, 6 GB VRAM and GPU tier 6 for a smooth Scene View.'
       },
       {
         q: 'Do I need a gaming PC to learn Unity?',
@@ -224,16 +224,39 @@ export const TRANSLATIONS = {
     ],
     reqSummary: {
       title: 'Unity 6 system requirements in short',
-      official: 'Official minimum: Windows 10 21H1+ (x64) or Windows 11 on Arm, macOS Big Sur 11+, Ubuntu 22.04 or 24.04; a GPU with DirectX 10+, Metal or Vulkan.',
+      official: 'Official minimum for Unity 6.7 LTS: Windows 10 21H1+ (x64) or Windows 11 on Arm, macOS Ventura 13+, Ubuntu 24.04 or 26.04; a GPU with DirectX 10+, Metal or Vulkan.',
       twoD: '2D and mobile: {minRam} GB RAM ({recRam} GB recommended), {minVram}-{recVram} GB VRAM.',
       urp: '3D with URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, an SSD.',
       hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      diskLabel: 'Disk space',
+      disk: ' on Windows: about {editorRound} GB for the editor, about {mobileWebRound} GB with Android and WebGL.',
       docsBefore: 'The full official list is in the ',
       docsLabel: 'Unity 6 documentation',
       docsAfter: '. The check below compares your PC with these numbers.',
-      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
     },
     // Static, crawlable requirements section. Table numbers come from src/data/unity-targets.js (see src/content/static-requirements.js).
+    sizeSection: {
+      title: 'How big is Unity 6?',
+      lead: 'On Windows, Unity 6 takes about {editorRound} GB on disk for the editor alone and about {mobileWebRound} GB with the Android and WebGL modules. The editor download is {editorDl} GB.',
+      caption: 'Unity {version} (6.7 LTS) for Windows x64. 1 GB = 1 billion bytes. Source: Unity release data, checked on {date}',
+      cols: ['Component', 'Download', 'On disk'],
+      unit: 'GB',
+      rows: {
+        editor: 'Unity Editor',
+        android: 'Android (SDK, NDK, JDK included)',
+        webgl: 'WebGL',
+        ios: 'iOS',
+        il2cpp: 'Windows IL2CPP'
+      },
+      total: 'Everything above',
+      notes: [
+        'macOS on Apple silicon: the editor is a {macDl} GB download and takes {macDisk} GB on disk.',
+        'Editor alone on Windows, other versions. 6.6: {v66} GB; 6.3 LTS: {v63} GB; 6.0: {v60} GB.',
+        'Our own measurement: Unity 6.6 with Android and WebGL took {measured} GB on a Mac; Unity\'s data says {listed} GB.',
+        'Projects need extra space. In six real Unity 6 projects we measured, the Library folder alone took {libMin} to {libMax} GB.'
+      ]
+    },
     reqSection: {
       title: 'Unity system requirements',
       intro: 'Can your PC run Unity? The checker scores your hardware against seven Unity workflows, from 2D and school projects to HDRP, VR and local AI. This table is generated from the same data the tool uses.',
@@ -556,7 +579,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'Які мінімальні системні вимоги Unity 6?',
-        a: 'Офіційні вимоги публікує сама Unity, тому дивіться їх у документації Unity. Ця перевірка використовує власні пороги: для Unity 6.0 LTS вона очікує щонайменше 8 ГБ RAM, 2 ГБ VRAM і GPU рівня 2 з 10, а для плавного Scene View радить 16 ГБ RAM, 4 ГБ VRAM і GPU рівня 5.'
+        a: 'Офіційні вимоги публікує сама Unity, тому дивіться їх у документації Unity. Ця перевірка використовує власні пороги: для Unity 6.7 LTS вона очікує щонайменше 8 ГБ RAM, 2 ГБ VRAM і GPU рівня 3 з 10, а для плавного Scene View радить 16 ГБ RAM, 6 ГБ VRAM і GPU рівня 6.'
       },
       {
         q: 'Чи потрібен ігровий ПК, щоб вчити Unity?',
@@ -565,14 +588,37 @@ export const TRANSLATIONS = {
     ],
     reqSummary: {
       title: 'Системні вимоги Unity 6 коротко',
-      official: 'Офіційний мінімум: Windows 10 21H1+ (x64) або Windows 11 на Arm, macOS Big Sur 11+, Ubuntu 22.04 або 24.04; відеокарта з DirectX 10+, Metal або Vulkan.',
+      official: 'Офіційний мінімум для Unity 6.7 LTS: Windows 10 21H1+ (x64) або Windows 11 на Arm, macOS Ventura 13+, Ubuntu 24.04 або 26.04; відеокарта з DirectX 10+, Metal або Vulkan.',
       twoD: '2D і мобільні ігри: {minRam} GB RAM (рекомендовано {recRam} GB), {minVram}-{recVram} GB VRAM.',
       urp: '3D на URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
       hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      diskLabel: 'Місце на диску',
+      disk: ' у Windows: близько {editorRound} GB для редактора, близько {mobileWebRound} GB разом з Android і WebGL.',
       docsBefore: 'Повний офіційний список є в ',
       docsLabel: 'документації Unity 6',
       docsAfter: '. Тест нижче порівнює твій ПК з цими цифрами.',
-      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
+    sizeSection: {
+      title: 'Скільки важить Unity 6',
+      lead: 'На Windows сам редактор Unity 6 займає близько {editorRound} ГБ на диску, а з модулями Android і WebGL близько {mobileWebRound} ГБ. Завантажити редактор: {editorDl} ГБ.',
+      caption: 'Unity {version} (6.7 LTS) для Windows x64. 1 ГБ = 1 млрд байтів. Джерело: дані релізів Unity, перевірено {date}',
+      cols: ['Компонент', 'Завантаження', 'На диску'],
+      unit: 'ГБ',
+      rows: {
+        editor: 'Редактор Unity',
+        android: 'Android (разом із SDK, NDK, JDK)',
+        webgl: 'WebGL',
+        ios: 'iOS',
+        il2cpp: 'Windows IL2CPP'
+      },
+      total: 'Усе разом',
+      notes: [
+        'macOS на Apple Silicon: завантаження редактора {macDl} ГБ, на диску {macDisk} ГБ.',
+        'Лише редактор на Windows, інші версії. 6.6: {v66} ГБ; 6.3 LTS: {v63} ГБ; 6.0: {v60} ГБ.',
+        'Наш власний вимір: Unity 6.6 з Android і WebGL зайняла {measured} ГБ на Mac; за даними Unity має бути {listed} ГБ.',
+        'Проєктам потрібне додаткове місце. У шести реальних проєктах на Unity 6, які ми виміряли, сама папка Library займала від {libMin} до {libMax} ГБ.'
+      ]
     },
     reqSection: {
       title: 'Системні вимоги Unity',
@@ -682,8 +728,8 @@ export const TRANSLATIONS = {
 
   ru: {
     langName: 'Русский',
-    metaTitle: 'Системные требования Unity 6: потянет ли ПК? (Тест за 3с)',
-    metaDesc: 'Проверь за 3 секунды, потянет ли твой ПК Unity 6 (2D, 3D URP, HDRP, VR). Автотест GPU/RAM/CPU в браузере, оценка 0-100 и поиск узкого места онлайн.',
+    metaTitle: 'Сколько весит Unity 6: 9 ГБ, с модулями 31 ГБ + тест ПК',
+    metaDesc: 'Редактор Unity 6.7 LTS для Windows: скачать 3,9 ГБ, на диске 9,2 ГБ. С Android и WebGL около 27 ГБ. Размер основных модулей и тест ПК за 3 секунды.',
     metaKeywords: 'потянет ли пк unity, системные требования unity 6, проверка пк для юнити, unity urp hdrp требования, unity vr требования, локальный ai unity, sivochka, figarist',
     navWorkflows: 'Сценарии',
     navMatrix: 'Матрица',
@@ -896,7 +942,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'Каковы минимальные системные требования Unity 6?',
-        a: 'Официальные требования публикует сама Unity, поэтому смотрите их в документации Unity. Эта проверка использует собственные пороги: для Unity 6.0 LTS она ожидает не менее 8 ГБ RAM, 2 ГБ VRAM и GPU уровня 2 из 10, а для плавного Scene View рекомендует 16 ГБ RAM, 4 ГБ VRAM и GPU уровня 5.'
+        a: 'Официальные требования публикует сама Unity, поэтому смотрите их в документации Unity. Эта проверка использует собственные пороги: для Unity 6.7 LTS она ожидает не менее 8 ГБ RAM, 2 ГБ VRAM и GPU уровня 3 из 10, а для плавного Scene View рекомендует 16 ГБ RAM, 6 ГБ VRAM и GPU уровня 6.'
       },
       {
         q: 'Нужен ли игровой ПК, чтобы учить Unity?',
@@ -905,14 +951,37 @@ export const TRANSLATIONS = {
     ],
     reqSummary: {
       title: 'Системные требования Unity 6 коротко',
-      official: 'Официальный минимум: Windows 10 21H1+ (x64) или Windows 11 на Arm, macOS Big Sur 11+, Ubuntu 22.04 или 24.04; видеокарта с DirectX 10+, Metal или Vulkan.',
+      official: 'Официальный минимум для Unity 6.7 LTS: Windows 10 21H1+ (x64) или Windows 11 на Arm, macOS Ventura 13+, Ubuntu 24.04 или 26.04; видеокарта с DirectX 10+, Metal или Vulkan.',
       twoD: '2D и мобильные игры: {minRam} GB RAM (рекомендуется {recRam} GB), {minVram}-{recVram} GB VRAM.',
       urp: '3D на URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
       hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      diskLabel: 'Место на диске',
+      disk: ' в Windows: около {editorRound} GB для редактора, около {mobileWebRound} GB вместе с Android и WebGL.',
       docsBefore: 'Полный официальный список есть в ',
       docsLabel: 'документации Unity 6',
       docsAfter: '. Тест ниже сравнивает твой ПК с этими цифрами.',
-      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
+    sizeSection: {
+      title: 'Сколько весит Unity 6',
+      lead: 'На Windows сам редактор Unity 6 занимает около {editorRound} ГБ на диске, а с модулями Android и WebGL около {mobileWebRound} ГБ. Скачать редактор: {editorDl} ГБ.',
+      caption: 'Unity {version} (6.7 LTS) для Windows x64. 1 ГБ = 1 млрд байт. Источник: данные релизов Unity, проверено {date}',
+      cols: ['Компонент', 'Скачать', 'На диске'],
+      unit: 'ГБ',
+      rows: {
+        editor: 'Редактор Unity',
+        android: 'Android (вместе с SDK, NDK, JDK)',
+        webgl: 'WebGL',
+        ios: 'iOS',
+        il2cpp: 'Windows IL2CPP'
+      },
+      total: 'Всё вместе',
+      notes: [
+        'macOS на Apple Silicon: скачать редактор {macDl} ГБ, на диске {macDisk} ГБ.',
+        'Только редактор на Windows, другие версии. 6.6: {v66} ГБ; 6.3 LTS: {v63} ГБ; 6.0: {v60} ГБ.',
+        'Наш собственный замер: Unity 6.6 с Android и WebGL заняла {measured} ГБ на Mac; по данным Unity должно быть {listed} ГБ.',
+        'Проектам нужно дополнительное место. В шести реальных проектах на Unity 6, которые мы измерили, одна папка Library занимала от {libMin} до {libMax} ГБ.'
+      ]
     },
     reqSection: {
       title: 'Системные требования Unity',
@@ -1236,7 +1305,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'Unity 6의 최소 시스템 요구 사양은 무엇인가요?',
-        a: '공식 요구 사양은 Unity가 직접 공개하므로 Unity 문서를 확인하세요. 이 검사기는 자체 기준을 사용합니다. Unity 6.0 LTS는 RAM 8GB, VRAM 2GB, GPU 등급 2/10 이상을 요구하고, 쾌적한 Scene View를 위해 RAM 16GB, VRAM 4GB, GPU 등급 5를 권장합니다.'
+        a: '공식 요구 사양은 Unity가 직접 공개하므로 Unity 문서를 확인하세요. 이 검사기는 자체 기준을 사용합니다. Unity 6.7 LTS는 RAM 8GB, VRAM 2GB, GPU 등급 3/10 이상을 요구하고, 쾌적한 Scene View를 위해 RAM 16GB, VRAM 6GB, GPU 등급 6을 권장합니다.'
       },
       {
         q: 'Unity를 배우려면 게이밍 PC가 꼭 필요한가요?',
@@ -1245,14 +1314,37 @@ export const TRANSLATIONS = {
     ],
     reqSummary: {
       title: 'Unity 6 시스템 요구 사항 요약',
-      official: '공식 최소 사양: Windows 10 21H1 이상(x64) 또는 Arm용 Windows 11, macOS Big Sur 11 이상, Ubuntu 22.04 또는 24.04; DirectX 10 이상, Metal 또는 Vulkan을 지원하는 GPU.',
+      official: 'Unity 6.7 LTS 공식 최소 사양: Windows 10 21H1 이상(x64) 또는 Arm용 Windows 11, macOS Ventura 13 이상, Ubuntu 24.04 또는 26.04; DirectX 10 이상, Metal 또는 Vulkan을 지원하는 GPU.',
       twoD: '2D·모바일: RAM {minRam}GB(권장 {recRam}GB), VRAM {minVram}~{recVram}GB.',
       urp: 'URP 3D: RAM {minRam}~{recRam}GB, VRAM {minVram}~{recVram}GB, SSD.',
       hdrp: 'HDRP: RAM {minRam}~{recRam}GB, VRAM {minVram}~{recVram}GB.',
+      diskLabel: '디스크 용량',
+      disk: '(Windows): 에디터만 약 {editorRound}GB, Android와 WebGL 포함 시 약 {mobileWebRound}GB.',
       docsBefore: '전체 공식 목록은 ',
       docsLabel: 'Unity 6 문서',
       docsAfter: '에서 볼 수 있습니다. 아래 검사는 내 PC를 이 수치와 비교합니다.',
-      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
+    sizeSection: {
+      title: 'Unity 6 용량은 얼마나 될까?',
+      lead: 'Windows에서 Unity 6 에디터만 설치하면 디스크 용량을 약 {editorRound}GB, Android와 WebGL 모듈까지 설치하면 약 {mobileWebRound}GB 차지합니다. 에디터 다운로드 용량은 {editorDl}GB입니다.',
+      caption: 'Windows x64용 Unity {version}(6.7 LTS). 1GB = 10억 바이트. 출처: Unity 릴리스 데이터, 확인일 {date}',
+      cols: ['구성 요소', '다운로드', '디스크'],
+      unit: 'GB',
+      rows: {
+        editor: 'Unity 에디터',
+        android: 'Android(SDK, NDK, JDK 포함)',
+        webgl: 'WebGL',
+        ios: 'iOS',
+        il2cpp: 'Windows IL2CPP'
+      },
+      total: '전체 합계',
+      notes: [
+        'macOS(Apple Silicon): 에디터 다운로드 {macDl}GB, 디스크 {macDisk}GB.',
+        'Windows에서 다른 버전의 에디터만 설치할 때: 6.6은 {v66}GB, 6.3 LTS는 {v63}GB, 6.0은 {v60}GB.',
+        '직접 측정한 결과: Mac에서 Android와 WebGL을 포함한 Unity 6.6은 {measured}GB였고, Unity 데이터 기준으로는 {listed}GB입니다.',
+        '프로젝트에는 추가 공간이 필요합니다. 직접 측정한 실제 Unity 6 프로젝트 6개에서 Library 폴더만 {libMin}~{libMax}GB를 차지했습니다.'
+      ]
     },
     reqSection: {
       title: 'Unity 시스템 요구 사양',
@@ -1576,7 +1668,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'Jakie są minimalne wymagania systemowe Unity 6?',
-        a: 'Unity publikuje własne oficjalne wymagania w dokumentacji. Ten test używa własnych progów: dla Unity 6.0 LTS oczekuje co najmniej 8 GB RAM, 2 GB VRAM i GPU poziomu 2 z 10, a do płynnego Scene View zaleca 16 GB RAM, 4 GB VRAM i GPU poziomu 5.'
+        a: 'Unity publikuje własne oficjalne wymagania w dokumentacji. Ten test używa własnych progów: dla Unity 6.7 LTS oczekuje co najmniej 8 GB RAM, 2 GB VRAM i GPU poziomu 3 z 10, a do płynnego Scene View zaleca 16 GB RAM, 6 GB VRAM i GPU poziomu 6.'
       },
       {
         q: 'Czy do nauki Unity potrzebny jest komputer gamingowy?',
@@ -1585,14 +1677,37 @@ export const TRANSLATIONS = {
     ],
     reqSummary: {
       title: 'Wymagania Unity 6 w skrócie',
-      official: 'Oficjalne minimum: Windows 10 21H1+ (x64) lub Windows 11 na Arm, macOS Big Sur 11+, Ubuntu 22.04 lub 24.04; karta graficzna z DirectX 10+, Metal lub Vulkan.',
+      official: 'Oficjalne minimum dla Unity 6.7 LTS: Windows 10 21H1+ (x64) lub Windows 11 na Arm, macOS Ventura 13+, Ubuntu 24.04 lub 26.04; karta graficzna z DirectX 10+, Metal lub Vulkan.',
       twoD: '2D i gry mobilne: {minRam} GB RAM (zalecane {recRam} GB), {minVram}-{recVram} GB VRAM.',
       urp: '3D na URP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM, SSD.',
       hdrp: 'HDRP: {minRam}-{recRam} GB RAM, {minVram}-{recVram} GB VRAM.',
+      diskLabel: 'Miejsce na dysku',
+      disk: ' w Windows: około {editorRound} GB na edytor, około {mobileWebRound} GB razem z Androidem i WebGL.',
       docsBefore: 'Pełna oficjalna lista jest w ',
       docsLabel: 'dokumentacji Unity 6',
       docsAfter: '. Test poniżej porównuje Twój PC z tymi liczbami.',
-      docsUrl: 'https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+      docsUrl: 'https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements'
+    },
+    sizeSection: {
+      title: 'Ile zajmuje Unity 6',
+      lead: 'W systemie Windows sam edytor Unity 6 zajmuje około {editorRound} GB na dysku, a z modułami Android i WebGL około {mobileWebRound} GB. Edytor do pobrania ma {editorDl} GB.',
+      caption: 'Unity {version} (6.7 LTS) dla Windows x64. 1 GB = 1 mld bajtów. Źródło: dane wydań Unity, sprawdzono {date}',
+      cols: ['Składnik', 'Pobieranie', 'Na dysku'],
+      unit: 'GB',
+      rows: {
+        editor: 'Edytor Unity',
+        android: 'Android (razem z SDK, NDK, JDK)',
+        webgl: 'WebGL',
+        ios: 'iOS',
+        il2cpp: 'Windows IL2CPP'
+      },
+      total: 'Wszystko razem',
+      notes: [
+        'macOS na Apple Silicon: edytor to {macDl} GB do pobrania i {macDisk} GB na dysku.',
+        'Sam edytor na Windows, inne wersje. 6.6: {v66} GB; 6.3 LTS: {v63} GB; 6.0: {v60} GB.',
+        'Nasz własny pomiar: Unity 6.6 z Androidem i WebGL zajęło {measured} GB na Macu; według danych Unity powinno być {listed} GB.',
+        'Projekty potrzebują dodatkowego miejsca. W sześciu prawdziwych projektach Unity 6, które zmierzyliśmy, sam folder Library zajmował od {libMin} do {libMax} GB.'
+      ]
     },
     reqSection: {
       title: 'Wymagania systemowe Unity',

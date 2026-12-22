@@ -648,7 +648,8 @@ summary:focus-visible {
   color: var(--text-muted);
 }
 
-.req-summary__docs a {
+.req-summary__docs a,
+.req-summary__list a {
   color: var(--accent-cyan);
 }
 
@@ -1756,6 +1757,8 @@ tbody tr:hover { background: var(--surface-soft); }
 }
 
 .seo-table__title { margin: 0 0 12px; font-size: 1.06rem; font-weight: 760; }
+
+#unity-size { scroll-margin-top: 84px; }
 
 .req-caption {
   margin: 0 0 12px;
